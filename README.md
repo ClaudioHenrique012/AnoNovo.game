@@ -1,30 +1,47 @@
-# Réveillon em Família
+# 🎉 Ano Novo Game — Réveillon em Família
 
-Jogo de festa multiplayer em português brasileiro para uma tela de anfitrião (TV/notebook) e celulares. Usa Node.js, Express e Socket.IO. A sala, as respostas, o ranking, o Pix marcado pelo anfitrião e o relógio sincronizado ficam no servidor.
+Jogo de festa multiplayer pra família: uma tela na TV (ou notebook) mostra o jogo e todo mundo joga pelo celular, entrando via QR Code. A foto tirada na hora vira figurinha, cada jogador entra com um Pix de R$ 10 e o vencedor leva o bolo (o prêmio acumulado).
+
+## Como funciona
+
+- O anfitrião (host) cria a sala e mostra o QR Code na tela.
+- Cada jogador entra pelo celular, tira a foto e vira figurinha no jogo.
+- São 15 rodadas de quiz, votação em pessoa, desenho e completar a frase.
+- Ranking ao vivo durante o jogo e pódio com suspense no fim, revelando o 3º lugar, depois o 2º, e o campeão por último.
+
+Jogo de festa multiplayer em português brasileiro para uma tela de hospedagem (TV ou notebook) e celulares. São 15 rodadas de quiz, votação em pessoa, desenho e frase/resposta aberta, com ranking top 8 e pódio sincronizado.
+
+## Tecnologias
+
+- Node.js
+- Express
+- Socket.IO
+- HTML, CSS e JavaScript
+- Tema visual scrapbook
 
 ## Rodar no dia da festa
 
 1. Instale Node.js 20 ou mais novo.
-2. No terminal desta pasta, rode `npm install` na primeira vez e depois `npm start`.
-3. Abra `http://localhost:3000` no computador anfitrião e crie a sala. Também pode abrir o endereço IP local mostrado no terminal. O QR troca `localhost` pelo IP local ao ser gerado.
-4. Mostre o QR. O celular abre diretamente a entrada da sala; cada pessoa informa o código (já preenchido), apelido e emoji ou envia/tira uma foto. Celulares e anfitrião devem estar no mesmo Wi-Fi.
-5. O anfitrião marca manualmente os Pix de R$ 10, confere o prêmio acumulado e começa. Pode pausar, avançar rodadas, controlar as três revelações do pódio ou reiniciar.
+2. Na primeira vez, rode `npm install` nesta pasta. Depois, rode `npm start`.
+3. Abra `http://localhost:3000` no computador anfitrião e crie a sala. Também pode abrir o endereço IP para celulares que o terminal mostra.
+4. Mostre o QR. O celular abre diretamente a entrada da sala; cada pessoa informa o código (já preenchido), nome, emoji e foto opcional.
+5. O anfitrião marca manualmente os Pix de R$ 10, confere o prêmio acumulado e começa. Pode pausar, avançar, voltar ao lobby ou reiniciar.
 
-Se o QR não abrir, no celular use o endereço IP de celulares mostrado no terminal e informe o código. Para usar pela internet, hospede o app em um serviço Node com WebSocket/HTTPS e abra o anfitrião pelo endereço público. O estado é mantido em memória enquanto o servidor está rodando; reiniciar o processo encerra a sala.
+Se o QR não abrir, no celular use o endereço IP de celulares mostrado no terminal e informe o código da sala.
 
 ## O que mudou na experiência
 
-- Tema scrapbook com cores por tipo de rodada, letras recortadas, perguntas em tiras de papel, fita adesiva e botões amarelos rasgados. O layout é responsivo e mantém os textos grandes na tela do anfitrião.
-- Lobby em grade de adesivos, entrada animada de jogadores, cartão de QR/código, contador e prêmio. O anfitrião marca Pix clicando no adesivo; o selo verde mostra quem pagou.
-- Foto opcional na entrada: câmera ou galeria. O navegador recorta em círculo, reduz para 256×256 e comprime para JPEG em qualidade 0,7. O servidor rejeita arquivos acima de aproximadamente 300 KB comprimidos. Sem foto, continua o emoji escolhido.
-- Fotos e emojis acompanham cada pessoa no lobby, escolhas, resultados, ranking e pódio. Reconexão no mesmo navegador recupera identidade, foto e pontos.
-- Votação em pessoa mostra o total de votos recebidos, sem revelar escolhas durante a votação; o resultado usa barras de papel e coroa, inclusive em empate.
-- Quiz revela a resposta em letras animadas, exibe quem acertou e identifica as alternativas erradas e quem marcou cada uma.
-- Desenhos e respostas abertas aparecem anonimamente conforme chegam. Durante a votação, as respostas exibem contagem; depois, o autor é revelado.
+- Tema scrapbook com cores por tipo de rodada, letras recortadas, perguntas em tiras de papel, fita adesiva e animações curtas.
+- Lobby em grade de adesivos, entrada animada de jogadores, cartão de QR/código, contador e prêmio. O anfitrião marca Pix e avança as etapas.
+- Foto opcional na entrada: câmera ou galeria. O navegador recorta em círculo, reduz para 256×256 e comprime antes de enviar; sem foto, o emoji vira o adesivo.
+- Fotos e emojis acompanham cada pessoa no lobby, escolhas, resultados, ranking e pódio. Reconexão no mesmo navegador preserva foto e pontos.
+- Votação em pessoa mostra o total de votos recebidos, sem revelar escolhas durante a votação; o resultado mostra quem votou em quem, coroa a pessoa mais votada e marca empates.
+- Quiz revela a resposta em letras animadas, exibe quem acertou e identifica as alternativas erradas marcadas.
+- Desenhos e respostas abertas aparecem anonimamente conforme chegam. Durante a votação, as respostas embaralham, o autor fica oculto e o resultado revela autoria e votos.
 - Ranking destaca top 8 e mostra os demais em colunas compactas, com posição e movimento em relação à rodada anterior.
-- Pódio sincronizado: o anfitrião revela terceiro, segundo e primeiro lugar com um clique por colocação. A final mostra confete e o valor do prêmio.
+- Pódio sincronizado: o anfitrião revela terceiro, segundo e primeiro lugar com um clique por colocação; todos veem a mesma sequência e o campeão aparece por último.
 
-O conteúdo e a ordem do jogo continuam em [`data/rounds.js`](data/rounds.js); o arquivo não foi alterado nesta atualização.
+O conteúdo e a ordem do jogo continuam em [`data/rounds.js`](data/rounds.js); o arquivo não foi alterado nesta etapa.
 
 ## Teste automatizado
 
@@ -44,3 +61,7 @@ A simulação conecta quatro jogadores, dois com uma foto de teste e dois sem fo
 6. **Ranking e pódio:** avance até o ranking e veja as posições. No pódio, use **Revelar 3º lugar**, **Revelar 2º lugar** e **Revelar 1º lugar** no anfitrião.
 
 O mesmo navegador guarda a sessão de jogador. Para zerar um teste local, use **Reiniciar** no anfitrião. Não feche o processo Node durante a festa.
+
+## Status
+
+Jogo funcionando e testado, com entrada pelo celular via QR Code. Próximos passos: rodar online e personalização por formulário.
