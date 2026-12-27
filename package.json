@@ -1,0 +1,9 @@
+{
+  "name": "reveillon-em-familia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jogo multiplayer de Ano Novo para jogar em família",
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js", "test": "node --test" },
+  "dependencies": { "express": "^4.21.2", "socket.io": "^4.8.1", "qrcode": "^1.5.4" },
+  "devDependencies": { "socket.io-client": "^4.8.1" }
+}
