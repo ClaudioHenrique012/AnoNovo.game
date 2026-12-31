@@ -1,46 +1,50 @@
 # Réveillon em Família
 
-Jogo de festa multiplayer em português brasileiro para uma tela de anfitrião (TV/notebook) e celulares. Usa Node.js, Express e Socket.IO. A sala, as respostas, o ranking, o Pix marcado pelo anfitrião e o relógio sincronizado ficam no servidor.
+Jogo de festa multiplayer em português brasileiro para a tela do anfitrião e os celulares da família. Usa Node.js, Express e Socket.IO. Mantém o visual scrapbook, a sala com QR e código de quatro letras, entrada sem cadastro, Pix manual de R$ 10, foto-figurinha e reconexão com nome, foto e pontos.
 
-## Rodar no dia da festa
+## Rodar a festa
 
 1. Instale Node.js 20 ou mais novo.
-2. No terminal desta pasta, rode `npm install` na primeira vez e depois `npm start`.
-3. Abra `http://localhost:3000` no computador anfitrião e crie a sala. Também pode abrir o endereço IP local mostrado no terminal. O QR troca `localhost` pelo IP local ao ser gerado.
-4. Mostre o QR. O celular abre diretamente a entrada da sala; cada pessoa informa o código (já preenchido), apelido e emoji ou envia/tira uma foto. Celulares e anfitrião devem estar no mesmo Wi-Fi.
-5. O anfitrião marca manualmente os Pix de R$ 10, confere o prêmio acumulado e começa. Pode pausar, avançar rodadas, controlar as três revelações do pódio ou reiniciar.
+2. Na primeira vez, rode `npm install`; depois use `npm start`.
+3. No computador anfitrião, abra `http://localhost:3000` e crie a sala.
+4. Mostre o QR. Os celulares devem estar no mesmo Wi-Fi do computador. Se o QR não abrir, use o endereço IPv4 que o terminal mostra para os celulares e digite o código de quatro letras.
+5. Confira os 20 tipos de rodada no lobby. Use **Sortear de novo** se quiser mudar a ordem e **Começar** quando a família estiver pronta.
 
-Se o QR não abrir, no celular use o endereço IP de celulares mostrado no terminal e informe o código. Para usar pela internet, hospede o app em um serviço Node com WebSocket/HTTPS e abra o anfitrião pelo endereço público. O estado é mantido em memória enquanto o servidor está rodando; reiniciar o processo encerra a sala.
+O jogo tem 10 quizzes, 4 desenhos e 6 tipos jogáveis diferentes. A última rodada é sempre quiz valendo o dobro. O histórico de conteúdos fica em `data/historico-perguntas.json` e sobrevive ao reinício do servidor. O botão **Zerar histórico** no lobby reinicia os ciclos.
 
-## O que mudou na experiência
+## Editar perguntas e desafios
 
-- Tema scrapbook com cores por tipo de rodada, letras recortadas, perguntas em tiras de papel, fita adesiva e botões amarelos rasgados. O layout é responsivo e mantém os textos grandes na tela do anfitrião.
-- Lobby em grade de adesivos, entrada animada de jogadores, cartão de QR/código, contador e prêmio. O anfitrião marca Pix clicando no adesivo; o selo verde mostra quem pagou.
-- Foto opcional na entrada: câmera ou galeria. O navegador recorta em círculo, reduz para 256×256 e comprime para JPEG em qualidade 0,7. O servidor rejeita arquivos acima de aproximadamente 300 KB comprimidos. Sem foto, continua o emoji escolhido.
-- Fotos e emojis acompanham cada pessoa no lobby, escolhas, resultados, ranking e pódio. Reconexão no mesmo navegador recupera identidade, foto e pontos.
-- Votação em pessoa mostra o total de votos recebidos, sem revelar escolhas durante a votação; o resultado usa barras de papel e coroa, inclusive em empate.
-- Quiz revela a resposta em letras animadas, exibe quem acertou e identifica as alternativas erradas e quem marcou cada uma.
-- Desenhos e respostas abertas aparecem anonimamente conforme chegam. Durante a votação, as respostas exibem contagem; depois, o autor é revelado.
-- Ranking destaca top 8 e mostra os demais em colunas compactas, com posição e movimento em relação à rodada anterior.
-- Pódio sincronizado: o anfitrião revela terceiro, segundo e primeiro lugar com um clique por colocação. A final mostra confete e o valor do prêmio.
+Todos os conteúdos editáveis ficam em `data/`:
 
-O conteúdo e a ordem do jogo continuam em [`data/rounds.js`](data/rounds.js); o arquivo não foi alterado nesta atualização.
+- `rounds.js`: 33 perguntas gerais, organizadas por tema e dificuldade, além dos prompts de desenho. Cada quiz precisa de `question`, quatro `options` e `answer` igual ao texto de uma alternativa.
+- `familia.js`: nomes e três pistas para **Quem sou eu?**, cinco conjuntos de afirmações para **Verdade ou mentira**, e frases/pessoas para **Quem disse isso?**. Atualize nomes e detalhes para as pessoas que entram na sala.
+- `mais-ou-menos.js`: 12 perguntas numéricas no formato `{ pergunta, resposta, unidade }`. Troque as idades de exemplo pelos valores corretos da família.
+- `musicas.js`: 20 desafios no formato `{ trecho, opcoes, certa, artista }`. Edite ou acrescente conteúdo autorizado; `certa` é o índice correto entre 0 e 3.
+- `emoji.js`: 12 sequências no formato `{ emojis, opcoes, certa, categoria }`.
+- `fotos.js`: alternativas e caminho de cada imagem borrada.
+- `historico-perguntas.json`: controle persistente anti-repetição. Não é necessário editá-lo manualmente.
 
-## Teste automatizado
+As quatro imagens de exemplo de **Foto borrada** ficam em `public/fotos-rodada/` como SVGs de formas simples. Para trocar por fotos da família, coloque imagens na mesma pasta e atualize os caminhos em `data/fotos.js`.
+
+O banco de quizzes tem 33 itens, então cada partida pode usar 10 perguntas novas antes de esgotar o ciclo. Ao faltar conteúdo para uma partida inteira de uma categoria, o histórico dessa categoria reinicia e a seleção evita repetir um item dentro da mesma partida.
+
+## Forçar tipos para teste manual
+
+No PowerShell, informe um ou mais tipos antes de iniciar o servidor. Os tipos informados entram na composição, junto com outros tipos sorteados até completar seis:
 
 ```powershell
-npm test
+$env:FORCAR_TIPOS = "quem-sou-eu,emoji"
+npm start
 ```
 
-A simulação conecta quatro jogadores, dois com uma foto de teste e dois sem foto, percorre as 15 rodadas e verifica respostas ao vivo, votos, pontuação, ordem do ranking, três etapas do pódio e reconexão com foto e pontos. Ela testa o estado multiplayer no servidor; a câmera e a compressão da imagem devem ser conferidas manualmente no navegador.
+Valores aceitos: `quem-sou-eu`, `mais-ou-menos`, `verdade-mentira`, `complete-musica`, `emoji`, `foto-borrada` e `quem-disse`. Para voltar ao sorteio normal, feche esse terminal ou rode `$env:FORCAR_TIPOS = ""` antes de iniciar.
 
-## Teste manual das telas
+Para testar no celular, abra a sala no computador, escaneie o QR e entre pelo menos com dois celulares conectados ao mesmo Wi-Fi. Nomes usados em `data/familia.js` precisam corresponder aos nomes digitados no lobby para os modos que dependem de uma pessoa cadastrada no conteúdo.
 
-1. **Lobby e QR:** abra a tela do anfitrião, escaneie o QR com celulares e confirme que a entrada mostra o código já preenchido.
-2. **Foto e fallback:** entre em um celular com selfie/foto e em outro só com emoji. Confira adesivos e nomes no lobby; marque Pix e veja o selo/prêmio.
-3. **Quiz:** jogue um quiz com respostas certas e erradas; confira a fileira de acertos e as etiquetas com alternativas e nomes.
-4. **Votação em pessoa:** vote pelo celular e confira no anfitrião o contador e os mini-adesivos de quem votou; depois confira barras, coroas e empate.
-5. **Desenho e frase:** observe cartões entrando enquanto as pessoas enviam, contadores e tempo. Vote e confira que o autor aparece só na revelação.
-6. **Ranking e pódio:** avance até o ranking e veja as posições. No pódio, use **Revelar 3º lugar**, **Revelar 2º lugar** e **Revelar 1º lugar** no anfitrião.
+## Testes automatizados
 
-O mesmo navegador guarda a sessão de jogador. Para zerar um teste local, use **Reiniciar** no anfitrião. Não feche o processo Node durante a festa.
+```powershell
+npm.cmd test
+```
+
+A suíte valida a quantidade e o formato dos bancos, a ordem de 20 rodadas, a seleção anti-repetição, o bônus linear de velocidade e uma partida completa simulada com seis jogadores, incluindo pontuação, final dobrada, reconexão e pódio.

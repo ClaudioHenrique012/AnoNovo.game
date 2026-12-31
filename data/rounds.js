@@ -1,50 +1,50 @@
 // Banco editável de perguntas. Acrescente itens às categorias abaixo.
 const quizEasy = [
-  { question: 'Qual é o maior país do mundo em território?', options: ['Rússia', 'Canadá', 'China', 'Estados Unidos'], answer: 'Rússia' },
-  { question: 'Quantos minutos tem 2 horas e meia?', options: ['120', '140', '150', '160'], answer: '150' },
-  { question: 'Qual animal é conhecido como o melhor amigo do homem?', options: ['Gato', 'Cachorro', 'Cavalo', 'Papagaio'], answer: 'Cachorro' },
-  { question: 'Qual é a cor da mistura de azul com amarelo?', options: ['Roxo', 'Verde', 'Laranja', 'Marrom'], answer: 'Verde' },
-  { question: 'Em que continente fica o Egito?', options: ['Ásia', 'Europa', 'África', 'Oceania'], answer: 'África' },
-  { question: 'Quantos jogadores de um time de futebol entram em campo?', options: ['9', '10', '11', '12'], answer: '11' },
-  { question: 'Qual é o planeta mais próximo do Sol?', options: ['Vênus', 'Marte', 'Mercúrio', 'Terra'], answer: 'Mercúrio' },
-  { question: 'Qual gás as plantas absorvem do ar?', options: ['Oxigênio', 'Nitrogênio', 'Gás carbônico', 'Hélio'], answer: 'Gás carbônico' }
+  { question: 'Qual planeta é conhecido por seus anéis mais visíveis?', options: ['Marte', 'Saturno', 'Vênus', 'Mercúrio'], answer: 'Saturno' },
+  { question: 'Quantos lados tem um triângulo?', options: ['3', '4', '5', '6'], answer: '3' },
+  { question: 'Qual é a moeda oficial do Brasil?', options: ['Peso', 'Real', 'Euro', 'Dólar'], answer: 'Real' },
+  { question: 'Em qual direção o Sol nasce?', options: ['Norte', 'Sul', 'Leste', 'Oeste'], answer: 'Leste' },
+  { question: 'Qual destes animais é um marsupial?', options: ['Canguru', 'Golfinho', 'Pinguim', 'Tartaruga'], answer: 'Canguru' },
+  { question: 'Quantos minutos há em uma hora e meia?', options: ['80', '90', '100', '110'], answer: '90' },
+  { question: 'Qual destes é um ingrediente básico do pão tradicional?', options: ['Farinha de trigo', 'Cacau', 'Gelatina', 'Amido de milho'], answer: 'Farinha de trigo' },
+  { question: 'Qual instrumento costuma ter seis cordas?', options: ['Violão', 'Flauta', 'Pandeiro', 'Trompete'], answer: 'Violão' },
+  { question: 'Qual é o maior oceano da Terra?', options: ['Atlântico', 'Índico', 'Pacífico', 'Ártico'], answer: 'Pacífico' },
+  { question: 'Que líquido as abelhas produzem a partir do néctar?', options: ['Leite', 'Mel', 'Azeite', 'Vinagre'], answer: 'Mel' }
 ];
 
 const quizMedium = [
   { question: 'Qual é a capital do Canadá?', options: ['Toronto', 'Vancouver', 'Ottawa', 'Montreal'], answer: 'Ottawa' },
-  { question: 'Em que ano o homem pisou na Lua pela primeira vez?', options: ['1965', '1969', '1972', '1975'], answer: '1969' },
-  { question: 'Qual é o rio mais longo do mundo?', options: ['Amazonas', 'Nilo', 'Yangtzé', 'Mississipi'], answer: 'Nilo' },
-  { question: 'Quem pintou a Mona Lisa?', options: ['Van Gogh', 'Picasso', 'Leonardo da Vinci', 'Michelangelo'], answer: 'Leonardo da Vinci' },
+  { question: 'Em que ano ocorreu a primeira chegada tripulada à Lua?', options: ['1965', '1969', '1972', '1975'], answer: '1969' },
   { question: 'Qual é o símbolo químico do ouro?', options: ['Ag', 'Fe', 'Au', 'Pb'], answer: 'Au' },
-  { question: 'Quantos ossos tem o corpo humano adulto, aproximadamente?', options: ['106', '206', '306', '406'], answer: '206' },
-  { question: 'Qual país tem a maior população do mundo hoje?', options: ['China', 'Índia', 'Estados Unidos', 'Indonésia'], answer: 'Índia' },
-  { question: 'Em que cidade fica a Torre Eiffel?', options: ['Londres', 'Roma', 'Paris', 'Madri'], answer: 'Paris' }
+  { question: 'Quantos ossos tem, aproximadamente, o corpo humano adulto?', options: ['106', '206', '306', '406'], answer: '206' },
+  { question: 'Em que cidade fica a Torre Eiffel?', options: ['Londres', 'Roma', 'Paris', 'Madri'], answer: 'Paris' },
+  { question: 'Qual é o nome do processo pelo qual plantas usam luz para produzir alimento?', options: ['Fermentação', 'Fotossíntese', 'Evaporação', 'Digestão'], answer: 'Fotossíntese' },
+  { question: 'Quantos jogadores de cada equipe ficam em quadra no basquete?', options: ['4', '5', '6', '7'], answer: '5' },
+  { question: 'Qual linguagem é usada principalmente para estruturar páginas da web?', options: ['HTML', 'SQL', 'Bash', 'C'], answer: 'HTML' },
+  { question: 'Qual vitamina é produzida pelo corpo com ajuda da luz solar?', options: ['Vitamina A', 'Vitamina C', 'Vitamina D', 'Vitamina K'], answer: 'Vitamina D' },
+  { question: 'Qual cidade é a capital de Portugal?', options: ['Porto', 'Lisboa', 'Coimbra', 'Braga'], answer: 'Lisboa' }
 ];
 
 const quizBrazil = [
-  { question: 'Qual é o estado brasileiro mais populoso?', options: ['Minas Gerais', 'Rio de Janeiro', 'São Paulo', 'Bahia'], answer: 'São Paulo' },
-  { question: 'Em que ano o Brasil foi campeão da Copa do Mundo pela última vez?', options: ['1998', '2002', '2006', '2014'], answer: '2002' },
-  { question: 'Qual é a maior floresta tropical do mundo?', options: ['Congo', 'Amazônia', 'Bornéu', 'Daintree'], answer: 'Amazônia' },
-  { question: 'Qual cidade brasileira é conhecida como Cidade Maravilhosa?', options: ['Salvador', 'Rio de Janeiro', 'Recife', 'Fortaleza'], answer: 'Rio de Janeiro' },
-  { question: 'Quem foi o primeiro presidente do Brasil?', options: ['Getúlio Vargas', 'Deodoro da Fonseca', 'Juscelino Kubitschek', 'Prudente de Morais'], answer: 'Deodoro da Fonseca' },
-  { question: 'Qual é o prato típico brasileiro feito com feijão preto e carnes?', options: ['Moqueca', 'Feijoada', 'Baião de dois', 'Vatapá'], answer: 'Feijoada' }
+  { question: 'Em que ano foi proclamada a Independência do Brasil?', options: ['1808', '1822', '1888', '1889'], answer: '1822' },
+  { question: 'Qual estado brasileiro abriga a maior parte da Floresta Amazônica?', options: ['Amazonas', 'Paraná', 'Sergipe', 'Espírito Santo'], answer: 'Amazonas' },
+  { question: 'Qual bioma brasileiro é conhecido por períodos de seca e vegetação adaptada?', options: ['Pampa', 'Caatinga', 'Mata de Araucárias', 'Pantanal'], answer: 'Caatinga' },
+  { question: 'Qual cidade foi a primeira capital do Brasil?', options: ['Salvador', 'Brasília', 'Belo Horizonte', 'Curitiba'], answer: 'Salvador' },
+  { question: 'Em qual estado fica a cidade histórica de Ouro Preto?', options: ['Minas Gerais', 'Bahia', 'Goiás', 'Pernambuco'], answer: 'Minas Gerais' }
 ];
 
 const quizNewYear = [
-  { question: 'Quantas uvas a tradição manda comer na virada?', options: ['7', '10', '12', '15'], answer: '12' },
-  { question: 'Qual cor de roupa dizem que traz paz no Ano Novo?', options: ['Vermelho', 'Branco', 'Verde', 'Rosa'], answer: 'Branco' },
-  { question: 'Em qual cidade acontece a famosa queima de fogos de Copacabana?', options: ['São Paulo', 'Salvador', 'Rio de Janeiro', 'Recife'], answer: 'Rio de Janeiro' },
-  { question: 'O que as pessoas costumam pular na praia na virada para dar sorte?', options: ['7 ondas', '3 poças', '12 pedras', '5 conchas'], answer: '7 ondas' },
-  { question: 'Qual é o dia da semana do primeiro dia de 2027?', options: ['Sexta-feira', 'Sábado', 'Domingo', 'Segunda-feira'], answer: 'Sexta-feira' }
+  { question: 'Em qual mês começa o ano no calendário gregoriano?', options: ['Dezembro', 'Janeiro', 'Fevereiro', 'Março'], answer: 'Janeiro' },
+  { question: 'Quantos meses formam um ano comum?', options: ['10', '11', '12', '13'], answer: '12' },
+  { question: 'Qual data vem logo depois de 31 de dezembro?', options: ['1º de janeiro', '2 de janeiro', '30 de dezembro', '1º de fevereiro'], answer: '1º de janeiro' }
 ];
 
 const quizHard = [
-  { question: 'Qual é a capital da Mongólia?', options: ['Ulan Bator', 'Astana', 'Bisqueque', 'Katmandu'], answer: 'Ulan Bator' },
-  { question: 'Qual elemento químico tem o símbolo W?', options: ['Tungstênio', 'Titânio', 'Zinco', 'Enxofre'], answer: 'Tungstênio' },
-  { question: 'Em que ano caiu o Muro de Berlim?', options: ['1985', '1987', '1989', '1991'], answer: '1989' },
-  { question: 'Qual é o menor país do mundo?', options: ['Mônaco', 'Malta', 'Vaticano', 'Liechtenstein'], answer: 'Vaticano' },
-  { question: 'Quem escreveu Dom Casmurro?', options: ['José de Alencar', 'Machado de Assis', 'Graciliano Ramos', 'Jorge Amado'], answer: 'Machado de Assis' },
-  { question: 'Qual é a velocidade da luz no vácuo, aproximadamente?', options: ['150 mil km/s', '300 mil km/s', '450 mil km/s', '600 mil km/s'], answer: '300 mil km/s' }
+  { question: 'Qual é o símbolo químico do ferro?', options: ['Fe', 'Ir', 'Fr', 'F'], answer: 'Fe' },
+  { question: 'Qual numeral romano representa cinquenta?', options: ['L', 'C', 'D', 'X'], answer: 'L' },
+  { question: 'Qual camada da atmosfera concentra a maior parte do ozônio que protege a Terra?', options: ['Troposfera', 'Estratosfera', 'Mesosfera', 'Termosfera'], answer: 'Estratosfera' },
+  { question: 'Qual é a unidade de medida de frequência no Sistema Internacional?', options: ['Joule', 'Hertz', 'Pascal', 'Watt'], answer: 'Hertz' },
+  { question: 'Qual desses países não faz fronteira com o Brasil?', options: ['Chile', 'Peru', 'Bolívia', 'Colômbia'], answer: 'Chile' }
 ];
 
 const familyVotes = [
